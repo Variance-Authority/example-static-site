@@ -1,0 +1,18 @@
+name: variance images
+
+# Deletes the pictures a pull request's comment showed, once it closes.
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: write # deleting the refs
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Variance-Authority/action/images@v1
+        with:
+          image-ref-prefix: refs/variance/project
