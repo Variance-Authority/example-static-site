@@ -77,9 +77,10 @@ and commits the new images to your branch, so they arrive in the diff you
 approve and merge with the code that changed them. Running the workflow from the
 Actions tab on your branch with **accept** ticked does the same.
 
-A commit pushed with the workflow's own token starts no workflow. Set a
-`VARIANCE_PUSH_TOKEN` secret with `contents: write`, and the accept commit gets
-a check of its own.
+GitHub holds the check of a commit pushed with the workflow's own token until
+somebody with write access presses **Approve workflows to run** on the pull
+request. Set a `VARIANCE_PUSH_TOKEN` secret with `contents: write`, and that
+check starts by itself.
 
 ## What is where
 
