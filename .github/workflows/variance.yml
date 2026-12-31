@@ -9,8 +9,9 @@ name: variance
 # the new images to the branch as `github-actions[bot]`. The images are in the
 # diff you approve, and they reach `main` with the code that changed them. The
 # accepting run stays red, because it found the change it committed. The push
-# starts the run that checks the new commit. Never dispatch it with **accept**
-# on `main`: that run would push the images to `main` itself.
+# starts the run that checks the new commit only when the `VARIANCE_PUSH_TOKEN`
+# secret is set. Never dispatch it with **accept** on `main`: that run would
+# push the images to `main` itself.
 
 on:
   push:
