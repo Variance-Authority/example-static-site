@@ -70,9 +70,9 @@ machine's pixels, so leave those out of your commits.
 ## On a pull request
 
 [`.github/workflows/variance.yml`](.github/workflows/variance.yml) renders
-both pages on every pull request and posts what changed as a comment, with the
-pictures before and after and a link to the full report. To accept a change,
-tick the box in that comment. The check runs again, accepts every changed page
+both pages on every pull request and posts what changed as a comment, with a
+link to the full report, which holds the pictures before and after. To accept a
+change, tick the box in that comment. The check runs again, accepts every changed page
 and commits the new images to your branch, so they arrive in the diff you
 approve and merge with the code that changed them. Running the workflow from the
 Actions tab on your branch with **accept** ticked does the same.
