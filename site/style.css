@@ -1,6 +1,6 @@
 body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #14161a }
 main { padding: 32px }
-h1 { font-size: 28px; margin: 0 0 20px }
+h1 { font-size: 28px; margin: 0 0 20px; color: #b42318 }
 
 /* Both pages render this card. Change one declaration here and the run
    reports two subjects, not one. */
