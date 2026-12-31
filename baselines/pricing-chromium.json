@@ -1,0 +1,123 @@
+{
+  "documentDigest": "v1:8a39497ab480e9da9d491c32e9b27a52",
+  "identity": {
+    "renderer": "playwright-chromium",
+    "engine": "chromium@156.0.8078.4",
+    "platform": "linux/x64",
+    "deviceScaleFactor": 1,
+    "fonts": [],
+    "stabilization": "v1:80024b1adabdaed86c9f1578cedb626a",
+    "rasterization": "v1:66ea57e507094ae95afd1ad467e8cc84"
+  },
+  "width": 900,
+  "height": 290,
+  "missingFonts": [],
+  "components": [
+    {
+      "component": "(unattributed)",
+      "instances": 1,
+      "structure": "v1:9194ba8a2079f6291b0d65f6e04b06a7",
+      "semantics": "v1:80a89b2f702a8895c9b43c0589aed77f",
+      "text": "v1:c75fbdbc2669af2ee634786d1fbfa771",
+      "style": "v1:b30137b975a447d9c86a78de4ec52188",
+      "geometry": "v1:5b9ef82dd87190841e96fb174c55388f",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 290
+        }
+      ],
+      "values": {
+        "border-bottom-color": [
+          "rgb(214 218 224 / 1)"
+        ],
+        "border-bottom-left-radius": [
+          "6px"
+        ],
+        "border-bottom-right-radius": [
+          "6px"
+        ],
+        "border-bottom-style": [
+          "solid"
+        ],
+        "border-bottom-width": [
+          "1px"
+        ],
+        "border-left-color": [
+          "rgb(214 218 224 / 1)"
+        ],
+        "border-left-style": [
+          "solid"
+        ],
+        "border-left-width": [
+          "1px"
+        ],
+        "border-right-color": [
+          "rgb(214 218 224 / 1)"
+        ],
+        "border-right-style": [
+          "solid"
+        ],
+        "border-right-width": [
+          "1px"
+        ],
+        "border-top-color": [
+          "rgb(214 218 224 / 1)"
+        ],
+        "border-top-left-radius": [
+          "6px"
+        ],
+        "border-top-right-radius": [
+          "6px"
+        ],
+        "border-top-style": [
+          "solid"
+        ],
+        "border-top-width": [
+          "1px"
+        ],
+        "font-size": [
+          "28px"
+        ],
+        "margin-bottom": [
+          "0",
+          "16px",
+          "20px"
+        ],
+        "margin-left": [
+          "0"
+        ],
+        "margin-right": [
+          "0"
+        ],
+        "margin-top": [
+          "0"
+        ],
+        "padding-bottom": [
+          "20px",
+          "32px"
+        ],
+        "padding-left": [
+          "20px",
+          "32px"
+        ],
+        "padding-right": [
+          "20px",
+          "32px"
+        ],
+        "padding-top": [
+          "20px",
+          "32px"
+        ]
+      }
+    }
+  ],
+  "snapshot": "v1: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",
+  "findingMarks": [],
+  "image": "webp",
+  "placedFor": {
+    "subject": "pricing"
+  }
+}
