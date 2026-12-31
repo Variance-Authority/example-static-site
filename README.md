@@ -70,11 +70,12 @@ machine's pixels, so leave those out of your commits.
 ## On a pull request
 
 [`.github/workflows/variance.yml`](.github/workflows/variance.yml) renders
-both pages on every pull request and posts what changed as a comment. To accept
-a change, run the workflow from the Actions tab on your branch with **accept**
-ticked. That run accepts every changed page and commits the new images to your
-branch, so they arrive in the diff you
-approve and merge with the code that changed them.
+both pages on every pull request and posts what changed as a comment, with the
+pictures before and after and a link to the full report. To accept a change,
+tick the box in that comment. The check runs again, accepts every changed page
+and commits the new images to your branch, so they arrive in the diff you
+approve and merge with the code that changed them. Running the workflow from the
+Actions tab on your branch with **accept** ticked does the same.
 
 A commit pushed with the workflow's own token starts no workflow. Set a
 `VARIANCE_PUSH_TOKEN` secret with `contents: write`, and the accept commit gets
@@ -87,6 +88,7 @@ a check of its own.
 | [variance.config.json](variance.config.json) | the whole configuration: viewport, browser, where baselines land |
 | [variance/routes.mjs](variance/routes.mjs) | turns every `.html` under `./site` into a subject, narrowed to its `<main>` |
 | [site/](site) | stands in for your build output — replace it with yours |
+| [.github/workflows/](.github/workflows) | the check, the box that accepts, and the clean-up of a closed pull request's pictures |
 | [baselines/](baselines) | the accepted images, stored through git-LFS |
 
 ## What this path does not do

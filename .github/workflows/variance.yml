@@ -4,14 +4,15 @@ name: variance
 # through git-LFS, on every pull request.
 #
 # The baselines are part of the repository, so accepting a change is a commit.
-# A reviewer runs this workflow from the Actions tab on the pull request's
-# branch, with **accept** ticked. That run accepts every changed page and pushes
-# the new images to the branch as `github-actions[bot]`. The images are in the
-# diff you approve, and they reach `main` with the code that changed them. The
-# accepting run stays red, because it found the change it committed. The push
-# starts the run that checks the new commit only when the `VARIANCE_PUSH_TOKEN`
-# secret is set. Never dispatch it with **accept** on `main`: that run would
-# push the images to `main` itself.
+# A reviewer ticks the box in the pull request's comment, or runs this workflow
+# from the Actions tab on the pull request's branch with **accept** ticked.
+# Either run accepts every changed page and pushes the new images to the branch
+# as `github-actions[bot]`. The images are in the diff you approve, and they
+# reach `main` with the code that changed them. Never dispatch it with
+# **accept** on `main`: that run would push the images to `main` itself.
+#
+# This is the job for git from
+# https://variance-authority.dev/docs/placement#git
 
 on:
   push:
@@ -25,13 +26,13 @@ on:
         default: false
 
 permissions:
-  contents: write # the commit with the accepted images
+  contents: write # the commit with the accepted images, and the pictures in the comment
   pull-requests: write # the comment
 
 jobs:
   variance:
     concurrency:
-      group: variance-${{ github.ref }}
+      group: variance-${{ github.ref }} # one comment, written by one run at a time
       cancel-in-progress: "${{ github.event_name == 'pull_request' }}"
     runs-on: ubuntu-24.04
     # The baselines were painted by this image's Chromium. It matches the
@@ -40,32 +41,35 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.64.0-noble
       options: --ipc=host
     steps:
-      # The image has no git-lfs, and the store refuses to read a pointer file
-      # as an image.
+      # The image has no git-lfs, and without it a baseline is a pointer file.
       - run: apt-get update -qq && apt-get install -y -qq git-lfs
 
-      # The branch rather than the merge, because the accept commits to it; a
-      # dispatch is on its branch already. The token is the one that push uses:
-      # a push made with `GITHUB_TOKEN` starts no workflow, so the commit would
-      # get no check. Set `VARIANCE_PUSH_TOKEN` to a token with `contents: write`
-      # here and the push starts the run that checks it.
-      - uses: actions/checkout@v4
+      # The branch rather than the merge, because the accept commits to it. A
+      # push made with `GITHUB_TOKEN` starts no workflow, so set the
+      # `VARIANCE_PUSH_TOKEN` secret to a token with `contents: write` and the
+      # accept commit gets a check of its own.
+      - uses: actions/checkout@v7
         with:
-          lfs: true
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.head_ref }}
           token: ${{ secrets.VARIANCE_PUSH_TOKEN || github.token }}
 
       # The container runs as root and the workspace belongs to the runner's
-      # user, so git refuses the accept's commit as "dubious ownership". The
-      # checkout above trusts the directory only for its own commands.
+      # user, so git refuses it as "dubious ownership" without this.
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      # The run fetches a baseline image only for a page whose document changed.
+      - run: git lfs install --local --skip-smudge
 
       - run: npm ci
 
       - uses: Variance-Authority/action@v1
         with:
+          config: variance.config.json
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          report-page: true # the report the comment links to, images included
+          image-ref-prefix: refs/variance/project # the pictures in the comment
           commit-baselines: "${{ inputs.accept }}"
           exit-zero-on-changes: "${{ github.event_name == 'push' }}"
-          to-accept: 'run the **variance** workflow on this branch with **accept** ticked. The accepted images are committed to this branch, and the next run compares against them.'
+          tick-to-accept: 'true'
+          to-accept: 'check the report, then tick the box below'
