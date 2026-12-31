@@ -80,11 +80,6 @@ A commit pushed with the workflow's own token starts no workflow. Set a
 `VARIANCE_PUSH_TOKEN` secret with `contents: write`, and the accept commit gets
 a check of its own.
 
-Every week the variance-authority repository opens a pull request here that
-changes a price on `pricing.html`. It checks that the check goes red, accepts
-with a dispatch on its branch, checks the commit that comes back, and closes the pull request
-without merging.
-
 ## What is where
 
 | file | what it does |

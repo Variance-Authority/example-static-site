@@ -11,11 +11,6 @@ name: variance
 # accepting run stays red, because it found the change it committed. The push
 # starts the run that checks the new commit. Never dispatch it with **accept**
 # on `main`: that run would push the images to `main` itself.
-#
-# The variance-authority repository opens a pull request here every week that
-# changes a price on `pricing.html`, watches the check go red, accepts it with
-# a dispatch on its branch, and closes the pull request without merging. That is
-# its end-to-end test of the committed review flow.
 
 on:
   push:
